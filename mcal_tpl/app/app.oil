@@ -1,0 +1,36 @@
+OIL_VERSION = "2.5";
+
+IMPLEMENTATION trampoline {
+  TASK { UINT32 STACKSIZE = 2048; UINT32 PRIORITY = 1; };
+  ISR  { UINT32 STACKSIZE = 512; };
+};
+
+CPU m57_safety_island {
+  OS config {
+    STATUS       = EXTENDED;
+    ERRORHOOK    = FALSE;
+    PRETASKHOOK  = FALSE;
+    POSTTASKHOOK = FALSE;
+    SYSTEM_CALL  = TRUE;       /* OS services through svc #0 */
+    BUILD        = FALSE;      /* goil only generates, SEGGER builds */
+    MEMMAP       = FALSE;
+  };
+
+  APPMODE std { };
+
+  /* Reads GPIO3_A17 and prints it once, then ends. Started at boot and by Alarm_1s. */
+  TASK Read_GPIO3_A17 {
+    PRIORITY   = 1;
+    AUTOSTART  = TRUE { APPMODE = std; };
+    ACTIVATION = 1;
+    SCHEDULE   = FULL;
+  };
+
+  /* Wake-up call: every 1000 ticks of SystemCounter (1000 x 1 ms TMR32_6 = 1 s),
+     activate Read_GPIO3_A17. First time at tick 1000, then every 1000. */
+  ALARM Alarm_1s {
+    COUNTER   = SystemCounter;
+    ACTION    = ACTIVATETASK { TASK = Read_GPIO3_A17; };
+    AUTOSTART = TRUE { APPMODE = std; ALARMTIME = 1000; CYCLETIME = 1000; };
+  };
+};

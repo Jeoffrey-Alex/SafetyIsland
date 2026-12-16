@@ -1,0 +1,7 @@
+/*
+ * Interrupt sources of the M57 Safety Island target.
+ * Only the OS tick source, under the name the generic cortex-a-r config requires.
+ */
+ENUM [
+  ARM_TIMER   /* 0 : OS tick (no hardware timer wired yet) */
+] SOURCE;
