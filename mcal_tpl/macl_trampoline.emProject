@@ -1,0 +1,567 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="mcal_tpl" target="8" version="2">
+  <configuration Name="Common" />
+  <configuration
+    Name="Debug"
+    c_preprocessor_definitions="DEBUG"
+    gcc_debugging_level="Level 3"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="None" />
+  <configuration
+    Name="Release"
+    c_preprocessor_definitions="NDEBUG"
+    gcc_debugging_level="Level 2"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Level 2 balanced"
+    link_dedupe_code="Yes" />
+  <configuration
+    LIBRARY_HEAP_TYPE="Minimal"
+    LIBRARY_IO_TYPE="SEMIHOST (host-formatted)"
+    LIBRARY_LOCALES="Minimal"
+    Name="Release_MinSize"
+    arm_library_optimization="Small"
+    c_preprocessor_definitions="NDEBUG;__OPTIMIZATION_SMALL"
+    cpp_enable_exceptions="No"
+    gcc_debugging_level="None"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Level 2 for size"
+    gcc_short_enum="Minimal Container Size"
+    libcxx="Yes (No Exceptions)"
+    link_dedupe_code="Yes"
+    link_dedupe_data="Yes"
+    link_merge_strings="Yes"
+    link_time_optimization="Yes"
+    linker_printf_fmt_level="int"
+    linker_printf_fp_enabled="No"
+    linker_printf_width_precision_supported="No" />
+  <project Name="mcal_tpl">
+    <configuration
+      LIBRARY_IO_TYPE="SEMIHOST (host-formatted)"
+      Name="Common"
+      Target="Cortex-R5"
+      arm_architecture="v7R"
+      arm_compiler_variant="gcc"
+      arm_core_type="Cortex-R5"
+      arm_endian="Little"
+      arm_fpu_type="VFPv3-D16"
+      arm_instruction_set="Thumb"
+      arm_linker_fiq_stack_size="0"
+      arm_linker_heap_size="2048"
+      arm_linker_irq_stack_size="0"
+      arm_linker_stack_size="2048"
+      arm_linker_variant="SEGGER"
+      arm_target_device_name="Cortex-R5"
+      arm_target_interface_type="JTAG"
+      asm_additional_options="-Os;-g;-Wall;-MMD;-MP;-fno-builtin;-mfpu=vfpv3-d16;-ffunction-sections;-fdata-sections;-ffast-math"
+      build_intermediate_directory="Output/$(Configuration)/Obj"
+      build_output_directory="Output/$(Configuration)/Exe"
+      build_toolchain_directory="$(TOOLCHAIN)/bin"
+      c_only_additional_options="-Os;-g;-Wall;-MMD;-MP;-fno-builtin;-mfpu=vfpv3-d16;-ffunction-sections;-fdata-sections;-ffast-math;-marm"
+      c_preprocessor_definitions="AUTOSAR_OS_NOT_USED;PRODUCT_AUTOSAR;BOARD_DEMO;HSM_LRAM_RESERVED=1;SUPPORT_AX_DIAG;SUPPORT_CDD_DRV_DIAG;SUPPORT_CDD_DRV_FCU;SUPPORT_CDD_DRV_PMU;SUPPORT_CDD_DRV_IPCZC;SUPPORT_CDD_DRV_CLK_MNR;FCU_ALL_FAULT_ENABLE"
+      c_user_include_directories="D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_config/generated/include;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/McalLib/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Irq/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Dio/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Mcu/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Port/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Can/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Gpt/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Spi/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Pwm/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Wdg/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Adc/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Efuse/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Dma/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Axdma/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Uart/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/I2C/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Eep/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmic/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/TSyn/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/inc/rpmsg_inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/inc/rpmsg_inc/environment/bm;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/inc/rpmsg_inc/platform/aarch64;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/inc/ipc_app/axlookat;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/FW/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Crc/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Fcu/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ecm/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/ClkMnr/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/EthTrcv/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Diag/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmu/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Hwspinlock/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Thm/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Logtty/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc_zc/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/shared/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/cfg/list;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Bus/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CanTrcv_TJA1145/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Reset/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/board/include;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/core/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Base/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Dem/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Det/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/EcuM/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/WdgIf/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/EthIf/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/EthSwt/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CanIf/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/Fee/inc;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/mcal_drv/CryIf/inc;$(ProjectDir)/app/app;D:/Jeoffrey/trampoline-master/trampoline-master/os;D:/Jeoffrey/trampoline-master/trampoline-master/debug;D:/Jeoffrey/trampoline-master/trampoline-master/machines/cortex-a-r;D:/Jeoffrey/trampoline-master/trampoline-master/machines/cortex-a-r/armv7"
+      debug_stack_pointer_start="__stack_end__"
+      debug_target_connection="Simulator"
+      external_assemble_command="&quot;$(ToolChainDir)/$(GCCPrefix)gcc&quot; $(Defines) $(Includes) $(AsmOptions) -c -o &quot;$(RelTargetPath)&quot; &quot;$(InputPath)&quot;"
+      external_c_compile_command="&quot;$(ToolChainDir)/$(GCCPrefix)gcc&quot; $(Defines) $(Includes) $(COptions) $(COnlyOptions) -c -o &quot;$(RelTargetPath)&quot; &quot;$(InputPath)&quot; -MF &quot;$(RelDependencyPath)&quot; -fno-diagnostics-show-caret"
+      gcc_entry_point="Reset_Handler"
+      gcc_prefix="arm-linux-gnueabi-"
+      gcc_target="arm-linux-gnueabi"
+      gcc_version="7.5.0"
+      link_linker_script_file="$(ProjectDir)/mcu_auto.lds"
+      linker_output_format="hex"
+      linker_post_build_command="&quot;$(ToolChainDir)/$(GCCPrefix)objcopy&quot; -O binary -j .text -j .rodata -j .data &quot;$(RelTargetPath)&quot; &quot;$(OutDir)/mcal_tbl.bin&quot;"
+      linker_post_build_command_output_file="$(OutDir)/mcal_tbl.bin"
+      linker_section_placements_segments=""
+      macros="TOOLCHAIN=C:/Users/C-Flux/Documents/Jeoffrey/Jeoffrey/01.Projects/Packages/gcc-linaro-7.5.0-2019.12-i686-mingw32_arm-linux-gnueabi/gcc-linaro-7.5.0-2019.12-i686-mingw32_arm-linux-gnueabi"
+      pre_build_command="&quot;$(ToolChainDir)/$(GCCPrefix)gcc&quot; -E -P -x c -DHSM_LRAM_RESERVED=1 -DCPUDIR=$(IntDir) &quot;D:/Jeoffrey/SafetyIsland/SafetyIsland/mcal/board/mcu.lds&quot; -o &quot;$(ProjectDir)/mcu_auto.lds&quot;"
+      pre_build_command_control="Always Run"
+      project_directory=""
+      project_type="Externally Built Executable"
+      property_groups_file_path="$(StudioDir)/targets/propertyGroups_ARM.xml" />
+    <configuration
+      Name="Debug"
+      external_link_command="&quot;$(ToolChainDir)/$(GCCPrefix)ld&quot; $(Objects) -o &quot;$(RelTargetPath)&quot; -Map &quot;$(RelMapPath)&quot; --gc-sections -T &quot;$(ProjectDir)/mcu_auto.lds&quot; -L &quot;$(TOOLCHAIN)/lib/gcc/arm-linux-gnueabi/7.5.0&quot; -lgcc" />
+    <configuration
+      LIBRARY_IO_TYPE="SEMIHOST (host-formatted)"
+      Name="Release_MinSize" />
+    <folder Name="mcal">
+      <folder Name="board">
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/board/crt0.S" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/board/mpu.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/board/start.S" />
+      </folder>
+      <folder Name="core">
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/core/src/arm_r5.S" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/core/src/core.c" />
+      </folder>
+      <folder Name="mcal_config">
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Dio_Cfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Logtty_Cfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Mcu_Cfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Mcu_PBcfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Port_Cfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Port_PBcfg.c" />
+        <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_config/generated/src/Uart_PBcfg.c" />
+      </folder>
+      <folder Name="mcal_drv">
+        <folder Name="Adc">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Adc/src/Adc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Adc/src/Adc_Hw.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Adc/src/Adc_stl.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Adc/src/Adc_Utils.c" />
+          </folder>
+        </folder>
+        <folder Name="Axdma">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Axdma/src/Axdma.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Axdma/src/Axdma_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Base">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Base/src/RB.c" />
+          </folder>
+        </folder>
+        <folder Name="Bus">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Bus/src/Bus.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Bus/src/Bus_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Can">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Can/src/Can.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Can/src/Can_Flexcan.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Can/src/Can_Irq.c" />
+          </folder>
+        </folder>
+        <folder Name="CanIf">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CanIf/src/CanIf_Cbk.c" />
+          </folder>
+        </folder>
+        <folder Name="CanTrcv_TJA1145">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CanTrcv_TJA1145/src/CanTrcv_TJA1145.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CanTrcv_TJA1145/src/CanTrcv_TJA1145_inter.c" />
+          </folder>
+        </folder>
+        <folder Name="ClkMnr">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/ClkMnr/src/ClkMnr.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/ClkMnr/src/ClkMnr_Stl.c" />
+          </folder>
+        </folder>
+        <folder Name="CpuExtend">
+          <folder Name="src">
+            <folder Name="r5_stl">
+              <folder Name="cfg">
+                <folder Name="list">
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/cfg/list/r5_stl_scheduler_list.c" />
+                </folder>
+              </folder>
+              <folder Name="scheduler">
+                <folder Name="src">
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/src/r5_stl.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/src/r5_stl_scheduler.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/src/r5_stl_scheduler_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/src/r5_stl_scheduler_dfa.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/scheduler/src/r5_stl_scheduler_dfa_asm.S" />
+                </folder>
+              </folder>
+              <folder Name="shared">
+                <folder Name="src">
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/shared/src/r5_stl_controller.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/shared/src/r5_stl_global_func.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/shared/src/r5_stl_global_func_asm.S" />
+                </folder>
+              </folder>
+              <folder Name="stl_dpu">
+                <folder Name="src">
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p004_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p004_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p005_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p005_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p006_n002.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_alu_p006_n002_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cc_p011_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cc_p011_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_common_func.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_common_func_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cp15_p007_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cp15_p007_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cpsr_p015_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_cpsr_p015_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_data.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_decarm_p009_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_decarm_p009_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_decthumb_p010_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_decthumb_p010_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_dualissue_p012_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_dualissue_p012_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_ldrstr_p013_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_ldrstr_p013_n001_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_mac_p002_n004.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_mac_p002_n004_asm.S" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_thumb_p014_n001.c" />
+                  <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/r5_stl/stl_dpu/src/r5_stl_dpu_thumb_p014_n001_asm.S" />
+                </folder>
+              </folder>
+            </folder>
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/Cpu_stl.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/Cpu_stl_asm.S" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/CpuExtend.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CpuExtend/src/Gic_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Crc">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crc/src/Crc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crc/src/Crc_Stl.c" />
+          </folder>
+        </folder>
+        <folder Name="CryIf">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/CryIf/src/CryIf.c" />
+          </folder>
+        </folder>
+        <folder Name="Crypto">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/src/Crypto.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/src/Crypto_Hsm.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/src/Crypto_HsmHost.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/src/Crypto_HsmHostInit.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Crypto/src/Crypto_She.c" />
+          </folder>
+        </folder>
+        <folder Name="Dem">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Dem/src/Dem.c" />
+          </folder>
+        </folder>
+        <folder Name="Det">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Det/src/Det.c" />
+          </folder>
+        </folder>
+        <folder Name="Diag">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Diag/src/Diag_core.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Diag/src/Diag_Ipc.c" />
+          </folder>
+        </folder>
+        <folder Name="Dio">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Dio/src/Dio.c" />
+          </folder>
+        </folder>
+        <folder Name="Dma">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Dma/src/Dma.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Dma/src/Dma_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="E2E">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_P01.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_P02.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_P04.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_P05.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_P06.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/E2E/src/E2E_SM.c" />
+          </folder>
+        </folder>
+        <folder Name="Ecm">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ecm/src/Ecm.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ecm/src/Ecm_Stl.c" />
+          </folder>
+        </folder>
+        <folder Name="EcuM">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EcuM/src/EcuM.c" />
+          </folder>
+        </folder>
+        <folder Name="Eep">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eep/src/driver_at24cxx.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eep/src/Eep.c" />
+          </folder>
+        </folder>
+        <folder Name="Efuse">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Efuse/src/Efuse.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Efuse/src/Efuse_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Eth">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Dwmac_Ip.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Dwmac_Ip_Hw_Access.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Dwmac_Ip_Irq.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Eth.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Eth_Ipw.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Eth/src/Eth_Irq.c" />
+          </folder>
+        </folder>
+        <folder Name="EthIf">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EthIf/src/EthIf_Cbk.c" />
+          </folder>
+        </folder>
+        <folder Name="EthSwt">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EthSwt/src/EthSwt.c" />
+          </folder>
+        </folder>
+        <folder Name="EthTrcv">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EthTrcv/src/EthTrcv.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EthTrcv/src/Phy_Device.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/EthTrcv/src/RTL8211F_Phy.c" />
+          </folder>
+        </folder>
+        <folder Name="Fcu">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fcu/src/Fcu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fcu/src/Fcu_Hardware.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fcu/src/Fcu_Stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Fee">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fee/src/Fee_Cbk.c" />
+          </folder>
+        </folder>
+        <folder Name="Fls">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Dw_Spi.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Fls.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Fls_Ipc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Fls_Lld.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/mmc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Qspi_Stl.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/sdhci_cdns.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Spi_Nand.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Fls/src/Spi_Nor.c" />
+          </folder>
+        </folder>
+        <folder Name="FW">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/FW/src/Firewall.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/FW/src/Firewall_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Gpt">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Gpt/src/Gpt.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Gpt/src/Gpt_Ipw.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Gpt/src/Gpt_tmr32.c" />
+          </folder>
+        </folder>
+        <folder Name="Hwspinlock">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Hwspinlock/src/Hwspinlock.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Hwspinlock/src/Hwspinlock_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="I2C">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/I2C/src/I2C.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/I2C/src/I2C_DW.c" />
+          </folder>
+        </folder>
+        <folder Name="Icu">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu_Ecap.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu_Ecap_Irq.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu_ExtIrq.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu_ExtIrq_Irq.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Icu/src/Icu_Ipw.c" />
+          </folder>
+        </folder>
+        <folder Name="Ipc">
+          <folder Name="src">
+            <folder Name="hw_mailbox">
+              <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/hw_mailbox/hwmailbox.c" />
+            </folder>
+            <folder Name="ipc_app">
+              <folder Name="axlookat">
+                <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/ipc_app/axlookat/Ipc_Axlookat.c" />
+              </folder>
+            </folder>
+            <folder Name="rpmsg">
+              <folder Name="common">
+                <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/common/llist.c" />
+              </folder>
+              <folder Name="rpmsg_lite">
+                <folder Name="porting">
+                  <folder Name="environment">
+                    <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/rpmsg_lite/porting/environment/rpmsg_env_bm.c" />
+                  </folder>
+                  <folder Name="platform">
+                    <folder Name="aarch64">
+                      <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/rpmsg_lite/porting/platform/aarch64/rpmsg_platform.c" />
+                    </folder>
+                  </folder>
+                </folder>
+                <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/rpmsg_lite/rpmsg_lite.c" />
+                <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/rpmsg_lite/rpmsg_ns.c" />
+              </folder>
+              <folder Name="virtio">
+                <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/rpmsg/virtio/virtqueue.c" />
+              </folder>
+            </folder>
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/Ipc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc/src/Ipc_rb.c" />
+          </folder>
+        </folder>
+        <folder Name="Ipc_zc">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Ipc_zc/src/Ipc_zc.c" />
+          </folder>
+        </folder>
+        <folder Name="Irq">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Irq/src/Irq.c" />
+          </folder>
+        </folder>
+        <folder Name="Logtty">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Logtty/src/Logtty.c" />
+          </folder>
+        </folder>
+        <folder Name="McalLib">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/McalLib/src/McalLib.c" />
+          </folder>
+        </folder>
+        <folder Name="Mcu">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Mcu/src/Mcu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Mcu/src/Mcu_Ipw.c" />
+          </folder>
+        </folder>
+        <folder Name="Pmic">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmic/src/PMIC_Drv.c" />
+          </folder>
+        </folder>
+        <folder Name="Pmu">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmu/src/pmu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmu/src/pmu_hw.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pmu/src/pmu_stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Port">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Port/src/Port.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Port/src/Port_Ipw.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Port/src/Port_Pmux.c" />
+          </folder>
+        </folder>
+        <folder Name="Pwm">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pwm/src/Pwm.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pwm/src/Pwm_Ftm.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Pwm/src/Pwm_Stl.c" />
+          </folder>
+        </folder>
+        <folder Name="Reset">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Reset/src/reset.c" />
+          </folder>
+        </folder>
+        <folder Name="Rte">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Adc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Can.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Crypto.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Diag.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Dio.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Eep.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Fls.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Gpt.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Icu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Ipc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Mcu.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Port.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Spi.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Tsync.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Rte/src/SchM_Wdg.c" />
+          </folder>
+        </folder>
+        <folder Name="Spi">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Spi/src/Spi.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Spi/src/Spi_DWSPI.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Spi/src/Spi_DWSPI_Irq.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Spi/src/Spi_IPW.c" />
+          </folder>
+        </folder>
+        <folder Name="Thm">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Thm/src/thermal.c" />
+          </folder>
+        </folder>
+        <folder Name="TSyn">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/TSyn/src/hw_sync_timer.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/TSyn/src/ipc_timesync.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/TSyn/src/timesync_phc.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/TSyn/src/timesync_stimer.c" />
+          </folder>
+        </folder>
+        <folder Name="Uart">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Uart/src/Uart.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Uart/src/Uart_Ipw.c" />
+          </folder>
+        </folder>
+        <folder Name="Wdg">
+          <folder Name="src">
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Wdg/src/Wdg.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Wdg/src/Wdg_Channel.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Wdg/src/Wdg_Wdt.c" />
+            <file file_name="../../SafetyIsland/SafetyIsland/mcal/mcal_drv/Wdg/src/Wdg_Wdt_Irq.c" />
+          </folder>
+        </folder>
+      </folder>
+    </folder>
+    <folder Name="trampoline">
+      <folder Name="app">
+        <file file_name="app/app/tpl_app_config.c" />
+        <file file_name="app/app/tpl_dispatch_table.c" />
+        <file file_name="app/app/tpl_invoque.S" />
+      </folder>
+      <folder Name="machines">
+        <file file_name="../../trampoline-master/trampoline-master/machines/cortex-a-r/tpl_irq.S" />
+        <file file_name="../../trampoline-master/trampoline-master/machines/cortex-a-r/tpl_machine_arm.c" />
+        <file file_name="../../trampoline-master/trampoline-master/machines/cortex-a-r/tpl_system_call.S" />
+        <file file_name="../../trampoline-master/trampoline-master/machines/cortex-a-r/tpl_trusted_fct.S" />
+      </folder>
+      <folder Name="os">
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_action.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_alarm_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_error.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_interrupt_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_os.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_os_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_resource_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_task_kernel.c" />
+        <file file_name="../../trampoline-master/trampoline-master/os/tpl_os_timeobj_kernel.c" />
+      </folder>
+      <folder Name="port">
+        <file file_name="os_app.c" />
+        <file file_name="port/tpl_machine_m57si.c" />
+        <file file_name="port/vectors_tpl.S" />
+      </folder>
+    </folder>
+    <file file_name="main.c" />
+  </project>
+</solution>

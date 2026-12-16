@@ -1,0 +1,25 @@
+# SEGGER Embedded Studio build output and editor state
+Output/
+*.emSession
+
+# Generated at every build by the pre-build step (from the SDK's mcal/board/mcu.lds)
+mcu_auto.lds
+
+# goil dependency file
+app/build/
+
+# Binaries and signed images
+*.elf
+*.bin
+*.img
+*.map
+*.o
+*.d
+
+# Signing keys: never commit
+*.pem
+keys/
+
+# Python / editor
+__pycache__/
+.vscode/
